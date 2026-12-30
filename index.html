@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free hands-on SQL playground for students. Learn and run SQL directly in your browser.">
+<title>SQL Worksheet Lab • Learn SQL by doing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c58d8'/%3E%3Cpath d='M25 19L13 32l12 13M39 19l12 13-12 13' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="SQL Worksheet Lab home"><span class="brand-icon">&lt;/&gt;</span><span>SQL Worksheet<span class="lab"> Lab</span></span></a>
+  <nav aria-label="Main navigation"><button class="nav active" data-page="playground">Playground</button><button class="nav" data-page="practice">Practice</button><button class="nav" data-page="reference">SQL reference</button></nav>
+  <div class="top-right"><span class="free-pill">Free to learn</span><button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle theme">☾</button></div>
+</header>
+<main>
+<section class="intro">
+  <div><div class="eyebrow"><span class="live-dot"></span> INTERACTIVE SQL LAB</div><h1>Learn SQL by doing.</h1><p>Write queries, explore sample datasets, and see results instantly. No database setup required.</p></div>
+  <div class="engine-tag"><span class="engine-symbol">▤</span><div><strong>SQLite</strong><span>Runs in your browser</span></div></div>
+</section>
+<section id="playground" class="workbench">
+  <aside class="schema-panel panel">
+    <div class="panel-title"><div><h2>Database explorer</h2><small>Choose a sample dataset</small></div><button class="icon-btn" id="reset" title="Reset database" aria-label="Reset database">↻</button></div>
+    <label for="dataset" class="field-label">DATASET</label>
+    <select id="dataset"><option value="campus">University</option><option value="retail">Retail store</option><option value="empty">Blank database</option></select>
+    <p id="dataset-description" class="dataset-description"></p>
+    <div class="section-label"><span>TABLES</span><span id="tableCount" class="muted">0</span></div>
+    <div id="schema"><p class="muted">Loading tables…</p></div>
+    <div class="side-footer"><span class="live-dot"></span><span>Private, local &amp; temporary</span></div>
+  </aside>
+  <section class="workspace">
+    <div class="panel editor-panel">
+      <div class="editor-top"><span class="worksheet-icon">⌘</span><h2>SQL worksheet</h2><span class="sql-label">SQL</span><span class="spacer"></span><button class="small-btn" id="copyQuery">Copy</button><button class="small-btn" id="clear">Clear</button></div>
+      <div class="editor-shell">
+        <div id="lines" class="line-numbers" aria-hidden="true">1</div>
+        <div class="code-wrap"><pre id="highlight" aria-hidden="true"></pre><textarea id="query" aria-label="SQL query editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div>
+      </div>
+      <div class="editor-toolbar"><button id="run" class="primary" disabled><span>▶</span> Run query</button><button id="format" class="secondary">Format</button><span class="spacer"></span><span class="keyboard"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></div>
+    </div>
+    <div class="panel results-panel">
+      <div class="result-head"><div class="tabs"><button class="result-tab active" data-tab="result">Results</button><button class="result-tab" data-tab="history">Query history <span id="historyCount"></span></button></div><button id="export" class="small-btn" disabled>↓ CSV</button></div>
+      <div id="result" class="result-content"><div class="empty-state">Starting SQLite engine…</div></div>
+      <div id="history" class="result-content" hidden></div>
+    </div>
+  </section>
+  <aside class="panel learning-panel">
+    <div class="panel-title"><div><h2>Practice corner</h2><small>Learn at your own pace</small></div><span class="book-icon">▣</span></div>
+    <div class="progress-card"><div class="progress-top"><strong>Your progress</strong><span id="progressText">0 / 6</span></div><div class="progress"><div id="progressBar"></div></div><div class="progress-caption">Complete exercises to build your skills.</div></div>
+    <div id="current-challenge" class="challenge"></div>
+    <div class="section-label examples-label">QUICK EXAMPLES</div>
+    <div id="examples"></div>
+  </aside>
+</section>
+<section id="practice" class="full-view" hidden>
+  <div class="page-head"><div><h2>SQL practice exercises</h2><p>Choose an exercise. Write a query, run it, and check your answer.</p></div><button class="secondary" data-go="playground">Back to worksheet</button></div>
+  <div class="practice-grid" id="practiceGrid"></div>
+</section>
+<section id="reference" class="full-view" hidden>
+  <div class="page-head"><div><h2>SQL quick reference</h2><p>Common SQL commands and examples you can try in your worksheet.</p></div><button class="secondary" data-go="playground">Back to worksheet</button></div>
+  <div id="referenceGrid" class="reference-grid"></div>
+</section>
+<footer><span>SQL Worksheet Lab <span class="footer-separator">·</span> Built for students</span><span><span class="live-dot"></span> No server queries <span class="footer-separator">·</span> SQLite syntax</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
