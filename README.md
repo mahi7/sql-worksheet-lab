@@ -1,105 +1,50 @@
 # SQL Worksheet Lab
 
-A free SQL learning and practice website for students. This portable project is based on the working public SQL Worksheet Lab. It includes all application source files and the real SQLite WebAssembly database engine; no cloud database credentials are required.
+Free browser-based SQL learning website for students. The course contains eight modules and 45 lessons, each with a runnable example and practical exercise.
 
-## Quick start on Windows
+## Run on Windows in Visual Studio Code
 
-1. Extract the ZIP file to a folder, for example `C:\\Projects\\SQL-Worksheet-Lab`.
-2. Install Python 3 if it is not already installed. Check in Command Prompt with `python --version` or `py -3 --version`.
-3. Open the extracted folder in VS Code (File > Open Folder).
-4. Double-click `start.bat` or open the VS Code terminal and run:
+1. Extract the ZIP file.
+2. Open Visual Studio Code, then **File > Open Folder**. Select the extracted `SQL-Worksheet-Lab` folder (the folder containing `index.html`).
+3. Open **Terminal > New Terminal**.
+4. Run this command (Python 3 must be installed):
 
    ```powershell
-   python server.py
+   py -m http.server 5500 --bind 127.0.0.1
    ```
 
-   If Windows uses the Python launcher instead, run `py -3 server.py`.
-5. Open **http://127.0.0.1:8000/** in Chrome, Edge or Firefox.
-6. Keep the terminal open while using the website. Press Ctrl+C to stop it.
+   If the Python launcher `py` is unavailable, use `python -m http.server 5500 --bind 127.0.0.1`.
 
-If port 8000 is occupied, run `python server.py --port 8001` and open http://127.0.0.1:8001/.
+5. Open http://127.0.0.1:5500/ in your browser. The SQL Course tab opens first.
+6. Stop the server with Ctrl+C in the terminal when finished.
 
-On macOS/Linux, use `python3 server.py` or `./start.sh`.
+You can also double-click `start-windows.bat` to start the server, use the included **Tasks: Run Task > Start SQL Worksheet Lab (Windows)** in VS Code, or use the Live Server extension on `index.html`.
 
-**Do not open index.html directly by double-clicking the file.** A local HTTP server is required so the browser can load the worker and WebAssembly assets correctly.
+Do not just double-click index.html: the browser needs HTTP to load the SQLite Web Worker and WebAssembly files.
 
-## What is included
+## Project structure
 
-```text
-SQL-Worksheet-Lab/
-├── index.html                Page structure and accessibility
-├── styles.css                Responsive styling and dark mode
-├── app.js                    Editor, dataset explorer, results, exercises and CSV
-├── worker.js                 Background SQL execution and answer comparison
-├── data.js                   Sample schemas, data and practice exercises
-├── vendor/
-│   ├── sql-wasm.js           sql.js runtime (1.17.0)
-│   ├── sql-wasm.wasm         SQLite compiled to WebAssembly
-│   └── LICENSE               Third-party license (preserve this file)
-├── server.py                 Local HTTP server (Python standard library)
-├── start.bat                 Windows launcher
-├── start.sh                  macOS / Linux launcher
-├── tests/
-│   └── test_sql.cjs           Automated SQL worker tests (optional Node.js)
-└── README.md                 Setup, testing and deployment instructions
-```
+- `index.html` - application interface and navigation
+- `styles.css` - responsive layout and theme
+- `app.js` - playground, practice and reference functionality
+- `data.js` - university and retail sample datasets
+- `worker.js` - playground SQLite execution and answer checking
+- `course-data.js` - original 45-lesson curriculum, examples and exercises
+- `course.js` - course navigation, editor, results and progress
+- `course-worker.js` - independent SQLite execution for lessons
+- `vendor/` - bundled sql.js JavaScript engine, WebAssembly file and license
+- `tests/course-test.cjs` - automated course SQL checks (Node.js optional)
 
-## Try your first query
+## Test the course (optional)
 
-Choose the **University** dataset and copy this query into the worksheet:
-
-```sql
-SELECT name, department, marks
-FROM students
-WHERE marks >= 85
-ORDER BY marks DESC;
-```
-
-Press **Run query** or Ctrl+Enter. The result contains five sample students.
-
-Try a JOIN:
-
-```sql
-SELECT s.name, c.course_name, e.grade
-FROM enrollments e
-JOIN students s ON s.student_id = e.student_id
-JOIN courses c ON c.course_id = e.course_id;
-```
-
-You can create your own table in the blank database, then insert, update, delete and select rows. The dataset reset button restores the original sample data.
-
-## Architecture
-
-Browser UI (HTML/CSS/JavaScript) -> Web Worker -> SQLite (WebAssembly) -> query result table.
-
-The query engine runs on the student's device, not on a central database server. The sample data is fictional. In-memory table changes are temporary; switching datasets, reloading or resetting may discard them. Browser-local query history and exercise progress may remain on that device. SQLite syntax is used; Snowflake, MySQL and PostgreSQL-specific commands may differ. Query execution is time-limited and displayed results are capped at 1,000 rows.
-
-## Optional automated tests
-
-Install Node.js if you want to run the tests. No npm installation is needed; the SQL engine is bundled.
+With Node.js 18+ installed:
 
 ```powershell
-node tests/test_sql.cjs
+node tests/course-test.cjs
 ```
 
-The tests exercise the same worker and database engine as the website, including filtering, grouping, joins, data modification, answer checking, switching datasets, error handling and result limiting.
+No npm install, database setup or API key is needed. Course examples use an isolated, fresh SQLite database on each run. Progress and query history are browser-local. SQLite does not implement server-level GRANT and REVOKE, so those concepts are explained theoretically.
 
-## Publish independently for all students
+## Publish a static copy
 
-The local Python server is intended for development, not for public production hosting. To host the site independently, upload the static website files to your static hosting provider:
-
-- `index.html`
-- `styles.css`
-- `app.js`
-- `worker.js`
-- `data.js`
-- `vendor/` (all contents, including the license)
-
-Keep the file paths unchanged. Use HTTPS and ensure the host serves `.wasm` as `application/wasm`. You can use a Git-based static hosting service or an object-storage/CDN combination such as AWS S3 and CloudFront. Hosting terms and prices depend on the provider. Use a public URL and test from a fresh browser before sharing. Do not publish the development server or test scripts.
-
-The existing hosted version remains available at:
-https://sql-worksheet-lab.manoharmanoj514.chatgpt.site
-
-## Future extensions
-
-The current edition is a complete runnable browser-based playground with exercises and SQL reference. User accounts, an administrator dashboard, full courses, centralized student analytics, and server-based database dialects are not yet implemented. Add those only if needed; they introduce extra hosting, security and privacy considerations.
+Upload the contents of this folder to an authorized GitHub repository, then use the repository's GitHub Pages settings to publish from the root of the chosen branch. Keep the `vendor` directory and both worker files alongside `index.html`. This copy does not contain account credentials, deployment tokens, or the hosted site's private configuration. Hosting it elsewhere is a separate deployment from the existing website.

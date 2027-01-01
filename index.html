@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free hands-on SQL playground for students. Learn and run SQL directly in your browser.">
+<meta name="description" content="Free hands-on SQL playground and complete interactive SQLite course for students. Learn and run SQL directly in your browser.">
 <title>SQL Worksheet Lab • Learn SQL by doing</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c58d8'/%3E%3Cpath d='M25 19L13 32l12 13M39 19l12 13-12 13' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="course-active">
 <header class="topbar">
   <a class="brand" href="#" aria-label="SQL Worksheet Lab home"><span class="brand-icon">&lt;/&gt;</span><span>SQL Worksheet<span class="lab"> Lab</span></span></a>
-  <nav aria-label="Main navigation"><button class="nav active" data-page="playground">Playground</button><button class="nav" data-page="practice">Practice</button><button class="nav" data-page="reference">SQL reference</button></nav>
+  <nav aria-label="Main navigation"><button class="nav active" data-page="course" aria-current="page">SQL Course</button><button class="nav" data-page="playground">Playground</button><button class="nav" data-page="practice">Practice</button><button class="nav" data-page="reference">SQL Reference</button></nav>
   <div class="top-right"><span class="free-pill">Free to learn</span><button class="theme" id="theme" aria-label="Toggle dark mode" title="Toggle theme">☾</button></div>
 </header>
 <main>
@@ -19,7 +19,7 @@
   <div><div class="eyebrow"><span class="live-dot"></span> INTERACTIVE SQL LAB</div><h1>Learn SQL by doing.</h1><p>Write queries, explore sample datasets, and see results instantly. No database setup required.</p></div>
   <div class="engine-tag"><span class="engine-symbol">▤</span><div><strong>SQLite</strong><span>Runs in your browser</span></div></div>
 </section>
-<section id="playground" class="workbench">
+<section id="playground" class="workbench" hidden>
   <aside class="schema-panel panel">
     <div class="panel-title"><div><h2>Database explorer</h2><small>Choose a sample dataset</small></div><button class="icon-btn" id="reset" title="Reset database" aria-label="Reset database">↻</button></div>
     <label for="dataset" class="field-label">DATASET</label>
@@ -60,9 +60,40 @@
   <div class="page-head"><div><h2>SQL quick reference</h2><p>Common SQL commands and examples you can try in your worksheet.</p></div><button class="secondary" data-go="playground">Back to worksheet</button></div>
   <div id="referenceGrid" class="reference-grid"></div>
 </section>
+<section id="course" class="full-view course-view">
+  <div class="course-heading">
+    <div><h2>Complete SQL Course</h2><p>Learn the concept, run real SQL, and solve a practical exercise in every lesson.</p></div>
+    <div class="course-progress panel"><div class="progress-top"><strong>Your course progress</strong><span id="courseProgressText">0 / 45</span></div><div class="progress"><div id="courseProgressBar"></div></div><button id="courseContinue" class="small-btn">Continue learning</button></div>
+  </div>
+  <div class="course-layout">
+    <aside class="panel course-sidebar" aria-label="Course curriculum">
+      <h3>Curriculum</h3><p id="courseCurriculumSummary"></p>
+      <div id="courseModules"></div>
+    </aside>
+    <div class="course-main">
+      <div class="course-mobile-select"><label for="courseMobileSelect">Choose a lesson</label><select id="courseMobileSelect"></select></div>
+      <article class="panel course-lesson" aria-labelledby="courseLessonTitle">
+        <header class="course-lesson-header"><div id="courseBreadcrumb" class="course-breadcrumb"></div><div class="course-lesson-title-row"><h3 id="courseLessonTitle" tabindex="-1"></h3><span id="courseDone" class="course-done" hidden>Completed</span></div><p id="courseLessonDataset" class="course-dataset"></p></header>
+        <div class="course-content-grid">
+          <section class="course-theory"><h4>Understand the concept</h4><p id="courseTheory"></p><h4>SQL syntax</h4><pre id="courseSyntax" class="lesson-code"></pre><div class="course-tip"><strong>Key point</strong><p id="courseTip"></p></div><details class="course-schema" id="courseSchema"><summary>Inspect lesson dataset</summary><pre id="courseSchemaText" class="lesson-code"></pre></details></section>
+          <section class="course-lab" aria-label="Interactive SQL lab">
+            <div class="course-lab-top"><h4>Try it yourself</h4><span class="sql-label">SQLite</span></div>
+            <div class="course-mode" role="group" aria-label="Lab mode"><button id="courseExample" class="course-mode-button" aria-pressed="true">Worked example</button><button id="courseExercise" class="course-mode-button" aria-pressed="false">Practice exercise</button></div>
+            <p id="coursePrompt" class="course-prompt"></p>
+            <div class="course-editor"><div class="course-editor-label"><label for="courseQuery">SQL editor</label><button id="courseResetQuery" class="small-btn" type="button">Reset code</button></div><textarea id="courseQuery" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Course SQL editor" rows="8"></textarea></div>
+            <div class="course-actions"><button class="primary" id="courseRun">Run example</button><button class="secondary" id="courseSolution" hidden>Show solution</button><span class="keyboard">Ctrl + Enter</span></div>
+            <div id="courseResult" class="course-result" aria-live="polite"><p class="course-result-empty">Run SQL to see the result here.</p></div>
+            <p class="course-local-note" id="courseLocalNote">Every run starts with fresh lesson data. It won't change your Playground tables.</p>
+          </section>
+        </div>
+        <div class="course-bottom"><button class="secondary" id="coursePrev">Previous lesson</button><p id="courseNextHint"></p><button class="primary" id="courseNext">Next lesson</button></div>
+      </article>
+    </div>
+  </div>
+</section>
 <footer><span>SQL Worksheet Lab <span class="footer-separator">·</span> Built for students</span><span><span class="live-dot"></span> No server queries <span class="footer-separator">·</span> SQLite syntax</span></footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="data.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="course-data.js"></script><script src="app.js"></script><script src="course.js"></script>
 </body>
 </html>
